@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import "./styles/CommandPalette.css";
 import { smoother } from "./Navbar";
 import { toggleTheme } from "../utils/theme";
 
@@ -143,7 +142,7 @@ const CommandPalette = () => {
             ref={inputRef}
             className="palette-input"
             value={query}
-            placeholder="Type a command or section, e.g. work…"
+            placeholder="Type a command or section, e.g. workâ€¦"
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search commands"
           />

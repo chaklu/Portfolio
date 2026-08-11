@@ -1,4 +1,3 @@
-import "./styles/Landing.css";
 import { usePortfolio } from "../context/PortfolioContext";
 import { MdArrowDownward, MdArrowOutward } from "react-icons/md";
 

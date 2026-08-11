@@ -8,7 +8,6 @@ import {
   FaLink,
 } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
-import "./styles/SocialIcons.css";
 import { usePortfolio, SocialLinkData } from "../context/PortfolioContext";
 
 // Map platform name to icon component

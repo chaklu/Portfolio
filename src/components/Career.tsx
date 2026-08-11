@@ -1,4 +1,3 @@
-import "./styles/Career.css";
 import { usePortfolio } from "../context/PortfolioContext";
 
 const defaultExp = [

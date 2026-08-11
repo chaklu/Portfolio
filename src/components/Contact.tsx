@@ -1,6 +1,5 @@
 import { useState, FormEvent } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
-import "./styles/Contact.css";
 import { sendContactMessage } from "../api/client";
 
 const Contact = () => {
@@ -75,7 +74,7 @@ const Contact = () => {
                 rel="noreferrer"
                 data-cursor="disable"
               >
-                LinkedIn — Chaudhary Hassan Abbas <MdArrowOutward />
+                LinkedIn â€” Chaudhary Hassan Abbas <MdArrowOutward />
               </a>
             </p>
 

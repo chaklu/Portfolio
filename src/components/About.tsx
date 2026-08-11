@@ -1,4 +1,3 @@
-import "./styles/About.css";
 import { usePortfolio } from "../context/PortfolioContext";
 
 const About = () => {

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./context/AuthContext";
 import {
   MdDashboard,
@@ -21,7 +22,6 @@ import {
   MdInsights,
 } from "react-icons/md";
 import { getTheme, setTheme } from "../utils/theme";
-import "./styles/Admin.css";
 
 const navItems = [
   { path: "/admin/dashboard", label: "Dashboard", icon: <MdDashboard /> },
@@ -37,9 +37,10 @@ const navItems = [
   { path: "/admin/messages", label: "Messages Inbox", icon: <MdEmail /> },
 ];
 
-export const AdminLayout: React.FC = () => {
+export const AdminLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const { admin, logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
   const [theme, setThemeState] = useState<"dark" | "light">(getTheme());
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -51,8 +52,11 @@ export const AdminLayout: React.FC = () => {
 
   const handleLogout = () => {
     logout();
-    navigate("/admin/login");
+    router.push("/admin/login");
   };
+
+  const isActive = (path: string) =>
+    pathname === path || pathname?.startsWith(`${path}/`);
 
   return (
     <div className="admin-root">
@@ -63,17 +67,15 @@ export const AdminLayout: React.FC = () => {
         </div>
         <nav className="admin-nav">
           {navItems.map((item) => (
-            <NavLink
+            <Link
               key={item.path}
-              to={item.path}
+              href={item.path}
               onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                `admin-nav-item ${isActive ? "admin-nav-active" : ""}`
-              }
+              className={`admin-nav-item ${isActive(item.path) ? "admin-nav-active" : ""}`}
             >
               {item.icon}
               <span>{item.label}</span>
-            </NavLink>
+            </Link>
           ))}
         </nav>
       </aside>
@@ -91,7 +93,7 @@ export const AdminLayout: React.FC = () => {
             <h2>Portfolio Admin Panel</h2>
           </div>
           <div className="admin-header-actions">
-            <Link to="/" target="_blank" className="admin-btn admin-btn-outline">
+            <Link href="/" target="_blank" className="admin-btn admin-btn-outline">
               <span>View Site</span>
               <MdLaunch size={16} />
             </Link>
@@ -108,7 +110,7 @@ export const AdminLayout: React.FC = () => {
           </div>
         </header>
         <div className="admin-content">
-          <Outlet />
+          {children}
         </div>
       </div>
     </div>

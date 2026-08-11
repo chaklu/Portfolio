@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { fetchAdminStats } from "../api/client";
 import { MdFolderSpecial, MdPsychology, MdWorkHistory, MdDesignServices, MdEmail } from "react-icons/md";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 export const Dashboard: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -77,7 +77,7 @@ export const Dashboard: React.FC = () => {
         <div className="admin-card">
           <div className="admin-card-header">
             <h3>Recent Projects</h3>
-            <Link to="/admin/projects" className="admin-btn admin-btn-outline">Manage All</Link>
+            <Link href="/admin/projects" className="admin-btn admin-btn-outline">Manage All</Link>
           </div>
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -106,7 +106,7 @@ export const Dashboard: React.FC = () => {
         <div className="admin-card">
           <div className="admin-card-header">
             <h3>Recent Messages Inbox</h3>
-            <Link to="/admin/messages" className="admin-btn admin-btn-outline">View Inbox</Link>
+            <Link href="/admin/messages" className="admin-btn admin-btn-outline">View Inbox</Link>
           </div>
           {recentMessages.length === 0 ? (
             <p style={{ opacity: 0.6, fontSize: 14 }}>No contact messages yet.</p>

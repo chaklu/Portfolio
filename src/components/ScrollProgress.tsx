@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import "./styles/ScrollProgress.css";
-
 const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
 

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import "./styles/GitHubActivity.css";
 import { FaGithub, FaStar, FaCodeBranch } from "react-icons/fa6";
 import { usePortfolio } from "../context/PortfolioContext";
 
@@ -97,7 +96,7 @@ const GitHubActivity = () => {
               target="_blank"
               rel="noreferrer"
             >
-              View my profile →
+              View my profile â†’
             </a>
           </p>
         ) : profile ? (
@@ -149,7 +148,7 @@ const GitHubActivity = () => {
                   </div>
                   <p>
                     {repo.description ??
-                      "No description provided — check the repository for details."}
+                      "No description provided â€” check the repository for details."}
                   </p>
                   <div className="github-repo-meta">
                     {repo.language && (
@@ -179,7 +178,7 @@ const GitHubActivity = () => {
             </div>
           </div>
         ) : (
-          <p className="github-loading">Loading GitHub activity…</p>
+          <p className="github-loading">Loading GitHub activityâ€¦</p>
         )}
       </div>
     </div>

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import "./styles/Skills.css";
 import { usePortfolio, SkillData } from "../context/PortfolioContext";
 import {
   SiDocker,

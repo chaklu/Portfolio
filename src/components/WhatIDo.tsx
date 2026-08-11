@@ -1,4 +1,3 @@
-import "./styles/WhatIDo.css";
 import { usePortfolio } from "../context/PortfolioContext";
 import { smoother } from "./Navbar";
 import {

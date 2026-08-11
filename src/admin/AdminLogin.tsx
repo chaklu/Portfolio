@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { useAuth } from "./context/AuthContext";
-import "./styles/Admin.css";
-
 export const AdminLogin: React.FC = () => {
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [email, setEmail] = useState("admin@portfolio.com");
   const [password, setPassword] = useState("AdminPassword123!");
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +16,7 @@ export const AdminLogin: React.FC = () => {
 
     try {
       await login(email, password);
-      navigate("/admin/dashboard");
+      router.push("/admin/dashboard");
     } catch (err: any) {
       setError(err.message || "Failed to log in. Check your email and password.");
     } finally {
