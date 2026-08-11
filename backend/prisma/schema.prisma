@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model About {
+  id                 String   @id @default(uuid())
+  name               String
+  professionalTitle  String
+  shortBio           String   @db.Text
+  longBio            String   @db.Text
+  profileImage       String   @default("/images/profile.jpg")
+  location           String   @default("Pakistan")
+  email              String   @default("hassanabbas7710@gmail.com")
+  phone              String   @default("+923000000000")
+  availability       String   @default("Available for AI & Full-Stack Projects")
+  updatedAt          DateTime @updatedAt
+}
+
+model Project {
+  id           String   @id @default(uuid())
+  title        String
+  slug         String   @unique
+  category     String   @default("Full Stack Project")
+  description  String   @db.Text
+  image        String
+  link         String
+  githubUrl    String?
+  role         String   @default("Co-Founder & Full Stack Engineer")
+  overview     String   @db.Text
+  problem      String   @db.Text
+  solution     String   @db.Text
+  impact       String   @db.Text
+  tools        String   @db.Text // Comma separated tags e.g. "React, Node.js, PostgreSQL"
+  featured     Boolean  @default(false)
+  status       String   @default("PUBLISHED") // PUBLISHED | DRAFT
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id           String   @id @default(uuid())
+  name         String
+  category     String   // Frontend | Backend & Data | AI & Automation | Cloud & DevOps
+  proficiency  Int      @default(85) // 0 - 100
+  icon         String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(uuid())
+  company      String
+  position     String
+  description  String   @db.Text
+  startDate    String   // e.g. "2023" or "Jan 2023"
+  endDate      String?  // e.g. "Present" or "Dec 2023"
+  isCurrent    Boolean  @default(false)
+  companyLogo  String?
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id           String   @id @default(uuid())
+  title        String
+  subtitle     String   @default("Shipping AI & Web Applications")
+  description  String   @db.Text
+  skills       String   @db.Text // Comma separated tags
+  icon         String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SocialLink {
+  id           String   @id @default(uuid())
+  platform     String   // GitHub | LinkedIn | Email | Twitter | WhatsApp
+  url          String
+  icon         String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Resume {
+  id        String   @id @default(uuid())
+  title     String   @default("Resume")
+  fileUrl   String   @default("/resume.pdf")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

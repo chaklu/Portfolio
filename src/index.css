@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+:root {
+  font-family: "Geist", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  color-scheme: dark light;
+  color: var(--textColor);
+  background-color: var(--backgroundColor);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  --accentColor: #14b8a6;
+  --backgroundColor: #080808;
+  --textColor: #f5f5f7;
+  --subtextColor: #8f98a8;
+  --cardBg: rgba(255, 255, 255, 0.04);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --vh: 100vh;
+  --vh: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Geist", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: auto;
+  background-color: var(--backgroundColor);
+  color: var(--textColor);
+  flex-grow: 1;
+  --cWidth: calc(100% - 30px);
+  --cMaxWidth: 1920px;
+  max-width: 100vw;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--accentColor);
+}
+
+main {
+  opacity: 1;
+  transition: 0.3s;
+}
+
+.main-active {
+  opacity: 0;
+  animation: fadeIn 1s 1;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeIn {
+  100% {
+    opacity: 1;
+  }
+}
+
+.main-body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.container-main {
+  width: 100%;
+  margin: auto;
+  position: relative;
+}
+
+.container1 {
+  width: var(--cWidth);
+  height: var(--vh);
+  margin: auto;
+  position: relative;
+}
+
+.split-line {
+  overflow: hidden;
+}
+
+.split-h2 {
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+/* Scroll Offset for Navigation */
+#landingDiv,
+#about,
+#whatIDO,
+.whatIDO,
+#skills,
+.skills-section,
+#career,
+.career-section,
+#work,
+.work-section,
+#github,
+.github-section,
+#contact,
+.contact-section {
+  scroll-margin-top: 80px;
+}
+
+.techstack {
+  width: 100%;
+  position: relative;
+  overflow: clip;
+  height: var(--vh);
+  margin: auto;
+  margin-top: 50px;
+  margin-bottom: -100px;
+}
+
+.techstack h2 {
+  font-size: 80px;
+  text-align: center;
+  position: absolute;
+  width: 100%;
+  top: 120px;
+  left: 0;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 768px) {
+  body {
+    --cWidth: 94%;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .techstack h2 {
+    font-size: 40px;
+  }
+}
+
+/* â”€â”€ Light Theme Definitions â”€â”€ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --accentColor: #0d9488;
+  --backgroundColor: #f5f7fb;
+  --textColor: #0f172a;
+  --subtextColor: #475569;
+  --cardBg: #ffffff;
+  --cardBorder: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] body {
+  background-color: #f5f7fb;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .header ul li,
+html[data-theme="light"] .navbar-connect,
+html[data-theme="light"] .mobile-menu-nav a,
+html[data-theme="light"] .carousel-arrow,
+html[data-theme="light"] .contact-field input,
+html[data-theme="light"] .contact-field textarea,
+html[data-theme="light"] .about-me p,
+html[data-theme="light"] .career-info h3,
+html[data-theme="light"] .career-info h4,
+html[data-theme="light"] .career-info-box p,
+html[data-theme="light"] .github-profile-info h3,
+html[data-theme="light"] .github-repo-top h4,
+html[data-theme="light"] .contact-section h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .carousel-category,
+html[data-theme="light"] .carousel-tools p,
+html[data-theme="light"] .carousel-overview,
+html[data-theme="light"] .github-profile-info p,
+html[data-theme="light"] .github-repo > p,
+html[data-theme="light"] .contact-field label {
+  color: #475569;
+}
+
+html[data-theme="light"] .carousel-role {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .carousel-number h3 {
+  opacity: 0.2;
+}
+
+html[data-theme="light"] .carousel-arrow,
+html[data-theme="light"] .theme-toggle,
+html[data-theme="light"] .mobile-close,
+html[data-theme="light"] .hamburger,
+html[data-theme="light"] .palette-item {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .github-repo,
+html[data-theme="light"] .github-profile,
+html[data-theme="light"] .skill-category,
+html[data-theme="light"] .carousel-btn,
+html[data-theme="light"] .github-follow,
+html[data-theme="light"] .contact-field input,
+html[data-theme="light"] .contact-field textarea {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme="light"] .skill-bar {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .github-repo:hover {
+  border-color: var(--accentColor);
+  box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+}
+
+html[data-theme="light"] .career-section h2 {
+  background: linear-gradient(0deg, #0d9488, #0f172a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .carousel-track-container {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+/* â”€â”€ Premium Global Enhancements â”€â”€ */
+
+/* Reusable eyebrow / section label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accentColor);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Subtle selection color */
+::selection {
+  background: rgba(20, 184, 166, 0.22);
+  color: #ffffff;
+}
+
+/* Smooth scrollbar (webkit) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 184, 166, 0.35);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.6);
+}
+
+/* Better focus ring globally */
+*:focus-visible {
+  outline: 2px solid rgba(20, 184, 166, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle page-level noise texture on dark bg */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.024;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+html[data-theme="light"] body::before {
+  opacity: 0.012;
+}
