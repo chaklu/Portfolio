@@ -80,9 +80,17 @@ export const AdminLayout: React.FC<{ children?: React.ReactNode }> = ({ children
             </Link>
           ))}
         </nav>
-      </aside>
+</aside>
 
-      <div className="admin-main">
+        {sidebarOpen && (
+          <div
+            className="admin-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        <div className="admin-main">
         <header className="admin-header">
           <button
             className="hamburger"

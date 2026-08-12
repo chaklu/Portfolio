@@ -23,6 +23,7 @@ import "../src/components/styles/style.css";
 import "../src/components/styles/WhatIDo.css";
 import "../src/components/styles/Work.css";
 import "../src/admin/styles/Admin.css";
+import "../src/components/styles/Responsive.css";
 
 export const metadata: Metadata = {
   title: "Chaudhary Hassan Abbas — Full Stack Engineer & AI Developer",
