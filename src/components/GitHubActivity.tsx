@@ -46,7 +46,9 @@ const GitHubActivity = () => {
   const [error, setError] = useState(false);
 
   const username = github?.username?.trim() || "chaklu";
-  const repoCount = Math.max(1, github?.repoCount || 6);
+  const selectedRepos = Array.isArray(github?.selectedRepos) && github.selectedRepos.length > 0
+    ? new Set(github.selectedRepos)
+    : null;
   const sectionTitle = github?.sectionTitle?.trim() || "GitHub Activity";
   const sectionEnabled = github?.isActive ?? true;
 
@@ -58,15 +60,30 @@ const GitHubActivity = () => {
         const [userRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${username}`),
           fetch(
-            `https://api.github.com/users/${username}/repos?sort=pushed&per_page=${repoCount}`
+            `https://api.github.com/users/${username}/repos?sort=pushed&per_page=100&type=all`
           ),
         ]);
         if (!userRes.ok || !reposRes.ok) throw new Error("GitHub request failed");
         const user: User = await userRes.json();
-        const repoList: Repo[] = await reposRes.json();
+        const repoList: Repo[] = (await reposRes.json())
+          .filter((r: any) => !r.private)
+          .map((r: any) => ({
+            id: r.id,
+            name: r.name,
+            description: r.description,
+            html_url: r.html_url,
+            language: r.language,
+            stargazers_count: r.stargazers_count ?? 0,
+            forks_count: r.forks_count ?? 0,
+            updated_at: r.updated_at,
+          }));
+        const visible = selectedRepos
+          ? repoList.filter((r) => selectedRepos.has(r.name))
+          : repoList.slice(0, github?.repoCount || 6);
         if (!cancelled) {
           setProfile(user);
-          setRepos(repoList);
+          setRepos(visible.length > 0 ? visible : repoList.slice(0, 6));
+          setError(false);
         }
       } catch {
         if (!cancelled) setError(true);
@@ -76,7 +93,7 @@ const GitHubActivity = () => {
     return () => {
       cancelled = true;
     };
-  }, [username, repoCount, sectionEnabled]);
+  }, [username, sectionEnabled, github?.repoCount, github?.selectedRepos]);
 
   if (!sectionEnabled) return null;
 
@@ -102,7 +119,7 @@ const GitHubActivity = () => {
         ) : profile ? (
           <div className="github-wrap">
             <div className="github-profile">
-              <img src={profile.avatar_url} alt={profile.name ?? profile.login} />
+              <img src={profile.avatar_url} alt={profile.name ?? profile.login} loading="lazy" decoding="async" />
               <div className="github-profile-info">
                 <h3>{profile.name ?? profile.login}</h3>
                 <p>{profile.bio}</p>

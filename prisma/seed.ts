@@ -29,7 +29,7 @@ async function main() {
 
   console.log(`✅ Admin Account Seeded: ${admin.email}`);
 
-  // 2. Seed About
+// 2. Seed About
   const aboutCount = await prisma.about.count();
   if (aboutCount === 0) {
     await prisma.about.create({
@@ -38,11 +38,14 @@ async function main() {
         professionalTitle: "Full Stack Engineer & AI Developer",
         shortBio: "I co-founded CallHQ.ai, building real-time voice AI for businesses. Technologist at heart with strong business judgment.",
         longBio: "I am currently co-founder of CallHQ.ai, building real-time voice AI for businesses. I am a technologist at heart with strong business judgment—I enjoy going from product strategy to hands-on engineering. My background spans leadership at Adobe, founding Broki and CallHQ, and shipping full-stack products end to end.",
+        secondParagraph: "I specialize in translating business goals into resilient product systems: responsive interfaces, API design, databases, integrations, and deployment workflows that are ready for real users.",
+        eyebrow: "About Me",
+        sectionTitle: "Building digital experiences that actually work.",
         location: "Pakistan",
         email: "hassanabbas7710@gmail.com",
         phone: "+923000000000",
         availability: "Available for AI & Full-Stack Engineering Roles",
-        profileImage: "/images/profile.jpg",
+        profileImage: "/images/profile.png",
         heroStats: {
           projects: "4+",
           skills: "8+",
@@ -51,6 +54,40 @@ async function main() {
       },
     });
     console.log("✅ About Info Seeded");
+  } else {
+    // Fix legacy /images/profile.jpg reference (file lives at profile.png)
+    const about = await prisma.about.findFirst();
+    if (about && about.profileImage === "/images/profile.jpg") {
+      await prisma.about.update({
+        where: { id: about.id },
+        data: { profileImage: "/images/profile.png" },
+      });
+      console.log("✅ About profileImage fixed -> /images/profile.png");
+    }
+  }
+
+  // 2.5 Seed Hero (hero section on the landing page)
+  const heroCount = await prisma.hero.count();
+  if (heroCount === 0) {
+    await prisma.hero.create({
+      data: {
+        name: "Chaudhary Hassan Abbas",
+        professionalTitle: "Full Stack Engineer & AI Developer",
+        description:
+          "Full stack engineer and AI developer building production-ready web applications, voice AI platforms, and scalable systems.",
+        availability: "Available for AI & Full-Stack Projects",
+        location: "Pakistan",
+        profileImage: "/images/profile.png",
+        heroStats: {
+          projects: "4+",
+          skills: "8+",
+          experience: "3+ yrs",
+        },
+        isActive: true,
+        displayOrder: 1,
+      },
+    });
+    console.log("✅ Hero Section Seeded");
   }
 
   // 3. Seed Projects
@@ -219,6 +256,7 @@ async function main() {
       data: {
         username: "chaklu",
         repoCount: 6,
+        selectedRepos: ["Portfolio", "ai-saas", "gympro-fyp", "twitter", "ziel-global"],
         sectionTitle: "GitHub Activity",
         isActive: true,
       },

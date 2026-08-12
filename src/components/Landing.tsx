@@ -13,24 +13,26 @@ const splitName = (fullName: string): { firstName: string; lastName: string } =>
 };
 
 const Landing = () => {
-  const { about, resume, projects, skills } = usePortfolio();
+  const { hero, about, resume, projects, skills } = usePortfolio();
 
-  const name = about?.name ?? "Chaudhary Hassan Abbas";
-  const title = about?.professionalTitle ?? "Full Stack Developer";
+  const heroData = hero ?? about;
+
+  const name = heroData?.name ?? "Chaudhary Hassan Abbas";
+  const title = heroData?.professionalTitle ?? "Full Stack Developer";
   const description =
-    about?.shortBio ||
+    hero?.description ?? about?.shortBio ??
     "I build modern, scalable and high-performance web applications from idea to deployment.";
-  const availability = about?.availability || "Available for work";
-  const location = about?.location || "Islamabad / Sargodha, Pakistan";
-  const profileImage = about?.profileImage || "/images/profile.jpg";
+  const availability = (heroData?.availability ?? about?.availability) || "Available for work";
+  const location = (heroData?.location ?? about?.location) || "Islamabad / Sargodha, Pakistan";
+  const profileImage = (heroData?.profileImage ?? about?.profileImage) || "/images/profile.png";
   const resumeUrl = resume?.fileUrl ?? "/resume.pdf";
   const { firstName, lastName } = splitName(name);
 
-  const heroStats = about?.heroStats
+  const heroStats = heroData?.heroStats
     ? [
-        { label: "Projects", value: about.heroStats.projects || `${Math.max(projects.length, 4)}+` },
-        { label: "Skills", value: about.heroStats.skills || `${Math.max(skills.length, 8)}+` },
-        { label: "Experience", value: about.heroStats.experience || "3+ yrs" },
+        { label: "Projects", value: heroData.heroStats.projects || `${Math.max(projects.length, 4)}+` },
+        { label: "Skills", value: heroData.heroStats.skills || `${Math.max(skills.length, 8)}+` },
+        { label: "Experience", value: heroData.heroStats.experience || "3+ yrs" },
       ]
     : [
         { label: "Projects", value: `${Math.max(projects.length, 4)}+` },
@@ -84,6 +86,8 @@ const Landing = () => {
             <img
               src={profileImage}
               alt={name}
+              fetchPriority="high"
+              decoding="async"
               onError={(event) => {
                 event.currentTarget.src = "/images/profile.png";
               }}

@@ -23,18 +23,36 @@ model Admin {
 }
 
 model About {
-  id                 String   @id @default(uuid())
-  name               String
-  professionalTitle  String
-  shortBio           String   @db.Text
-  longBio            String   @db.Text
-  profileImage       String   @default("/images/profile.jpg")
-  location           String   @default("Pakistan")
-  email              String   @default("hassanabbas7710@gmail.com")
-  phone              String   @default("+923000000000")
-  availability       String   @default("Available for AI & Full-Stack Projects")
-  heroStats          Json?
-  updatedAt          DateTime @updatedAt
+  id              String   @id @default(uuid())
+  name            String
+  professionalTitle String
+  shortBio        String   @db.Text
+  longBio         String   @db.Text
+  secondParagraph String   @db.Text @default("I specialize in translating business goals into resilient product systems: responsive interfaces, API design, databases, integrations, and deployment workflows that are ready for real users.")
+  eyebrow         String   @default("About Me")
+  sectionTitle    String   @default("Building digital experiences that actually work.")
+  profileImage    String   @default("/images/profile.png")
+  location        String   @default("Pakistan")
+  email           String   @default("hassanabbas7710@gmail.com")
+  phone           String   @default("+923000000000")
+  availability    String   @default("Available for AI & Full-Stack Projects")
+  heroStats       Json?
+  updatedAt       DateTime @updatedAt
+}
+
+model Hero {
+  id                String   @id @default(uuid())
+  name              String
+  professionalTitle String
+  description       String   @db.Text
+  availability      String   @default("Available for AI & Full-Stack Projects")
+  location          String   @default("Pakistan")
+  profileImage      String   @default("/images/profile.png")
+  heroStats         Json?
+  isActive          Boolean  @default(true)
+  displayOrder      Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 model Project {
@@ -131,6 +149,7 @@ model GithubSettings {
   id           String   @id @default(uuid())
   username     String   @default("chaklu")
   repoCount    Int      @default(6)
+  selectedRepos Json? // Array of repo names to show (e.g. ["Portfolio", "ai-saas"])
   sectionTitle String   @default("GitHub Activity")
   isActive     Boolean  @default(true)
   updatedAt    DateTime @updatedAt

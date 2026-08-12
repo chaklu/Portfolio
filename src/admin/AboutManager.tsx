@@ -7,6 +7,9 @@ export const AboutManager: React.FC = () => {
     professionalTitle: "",
     shortBio: "",
     longBio: "",
+    secondParagraph: "",
+    eyebrow: "About Me",
+    sectionTitle: "Building digital experiences that actually work.",
     profileImage: "",
     location: "",
     email: "",
@@ -26,14 +29,24 @@ export const AboutManager: React.FC = () => {
     fetchAdminAbout()
       .then((res) => {
         if (res && res.about) {
+          const a = res.about;
           setFormData({
-            ...formData,
-            ...res.about,
+            name: a.name || "",
+            professionalTitle: a.professionalTitle || "",
+            shortBio: a.shortBio || "",
+            longBio: a.longBio || "",
+            secondParagraph: a.secondParagraph || "",
+            eyebrow: a.eyebrow || "About Me",
+            sectionTitle: a.sectionTitle || "Building digital experiences that actually work.",
+            profileImage: a.profileImage || "",
+            location: a.location || "",
+            email: a.email || "",
+            phone: a.phone || "",
+            availability: a.availability || "",
             heroStats: {
-              projects: "4+",
-              skills: "8+",
-              experience: "3+ yrs",
-              ...(res.about.heroStats || {}),
+              projects: a.heroStats?.projects || "4+",
+              skills: a.heroStats?.skills || "8+",
+              experience: a.heroStats?.experience || "3+ yrs",
             },
           });
         }
@@ -132,6 +145,28 @@ export const AboutManager: React.FC = () => {
         </div>
 
         <div className="admin-form-group">
+          <label>Section Eyebrow (small label above heading)</label>
+          <input
+            type="text"
+            name="eyebrow"
+            className="admin-input"
+            value={formData.eyebrow || ""}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="admin-form-group">
+          <label>Section Heading (big title)</label>
+          <input
+            type="text"
+            name="sectionTitle"
+            className="admin-input"
+            value={formData.sectionTitle || ""}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="admin-form-group">
           <label>Short Hero Bio</label>
           <textarea
             name="shortBio"
@@ -153,7 +188,18 @@ export const AboutManager: React.FC = () => {
           />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+        <div className="admin-form-group">
+          <label>Second Paragraph (shown after the main bio)</label>
+          <textarea
+            name="secondParagraph"
+            className="admin-textarea"
+            rows={3}
+            value={formData.secondParagraph || ""}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
           <div className="admin-form-group">
             <label>Location</label>
             <input
@@ -172,6 +218,17 @@ export const AboutManager: React.FC = () => {
               name="email"
               className="admin-input"
               value={formData.email || ""}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="admin-form-group">
+            <label>Contact Phone</label>
+            <input
+              type="text"
+              name="phone"
+              className="admin-input"
+              value={formData.phone || ""}
               onChange={handleChange}
             />
           </div>

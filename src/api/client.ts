@@ -11,7 +11,9 @@ const getAuthHeaders = () => {
 // ── PUBLIC API CALLS ──
 export async function fetchPortfolioData() {
   try {
-    const res = await fetch(`${API_BASE}/public/portfolio`);
+    const res = await fetch(`${API_BASE}/public/portfolio`, {
+      cache: "no-store",
+    });
     if (!res.ok) throw new Error("Failed to fetch public portfolio data");
     return await res.json();
   } catch (err) {
@@ -77,6 +79,44 @@ export async function updateAdminAbout(aboutData: any) {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Failed to update about section");
+  return data;
+}
+
+// Hero
+export async function fetchAdminHeroes() {
+  const res = await fetch(`${API_BASE}/admin/hero`, { headers: getAuthHeaders() });
+  return await res.json();
+}
+
+export async function createAdminHero(heroData: any) {
+  const res = await fetch(`${API_BASE}/admin/hero`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: JSON.stringify(heroData),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to add hero section");
+  return data;
+}
+
+export async function updateAdminHero(id: string, heroData: any) {
+  const res = await fetch(`${API_BASE}/admin/hero/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: JSON.stringify(heroData),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to update hero section");
+  return data;
+}
+
+export async function deleteAdminHero(id: string) {
+  const res = await fetch(`${API_BASE}/admin/hero/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to delete hero section");
   return data;
 }
 

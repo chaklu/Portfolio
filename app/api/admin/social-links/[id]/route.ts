@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@lib/prisma";
 import { requireAdmin } from "@lib/auth";
+import { purgePortfolioCache } from "@lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,8 @@ export async function PUT(
       data,
     });
 
+    purgePortfolioCache();
+
     return NextResponse.json({ message: "Social link updated", socialLink: updated });
   } catch (err) {
     return NextResponse.json(
@@ -43,6 +46,7 @@ export async function DELETE(
   try {
     const { id } = params;
     await prisma.socialLink.delete({ where: { id } });
+    purgePortfolioCache();
     return NextResponse.json({ message: "Social link deleted" });
   } catch (err) {
     return NextResponse.json(

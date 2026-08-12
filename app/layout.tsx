@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { Analytics } from "@vercel/analytics/react";
 import AuthProviders from "@/components/AuthProviders";
 
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "Full stack engineer and AI developer building production-ready web applications, voice AI platforms, and scalable systems.",
   icons: {
-    icon: "/images/profile.jpg",
+    icon: "/images/profile.png",
   },
 };
 
@@ -38,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" className={GeistSans.variable}>
       <body>
         <AuthProviders>{children}</AuthProviders>
         <Analytics />

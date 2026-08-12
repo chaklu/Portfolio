@@ -8,6 +8,9 @@ export type AboutData = {
   professionalTitle: string;
   shortBio: string;
   longBio: string;
+  secondParagraph?: string;
+  eyebrow?: string;
+  sectionTitle?: string;
   profileImage?: string;
   location?: string;
   email?: string;
@@ -79,6 +82,7 @@ export type GithubSettingsData = {
   id?: string;
   username: string;
   repoCount: number;
+  selectedRepos?: string[];
   sectionTitle: string;
   isActive?: boolean;
 };
@@ -91,7 +95,24 @@ export type TechStackData = {
   isActive?: boolean;
 };
 
+export type HeroData = {
+  id?: string;
+  name: string;
+  professionalTitle: string;
+  description: string;
+  availability: string;
+  location: string;
+  profileImage: string;
+  heroStats?: {
+    projects: string;
+    skills: string;
+    experience: string;
+  };
+  isActive?: boolean;
+};
+
 export type PortfolioContextType = {
+  hero: HeroData | null;
   about: AboutData | null;
   skills: SkillData[];
   projects: ProjectData[];
@@ -104,7 +125,23 @@ export type PortfolioContextType = {
   loading: boolean;
 };
 
-// ─── Default fallback values ───────────────────────────────────────────────────
+const defaultHero: HeroData = {
+  name: "Chaudhary Hassan Abbas",
+  professionalTitle: "Full Stack Engineer & AI Developer",
+  description:
+    "Full stack engineer and AI developer building production-ready web applications, voice AI platforms, and scalable systems.",
+  availability: "Available for AI & Full-Stack Projects",
+  location: "Pakistan",
+  profileImage: "/images/profile.png",
+  heroStats: {
+    projects: "4+",
+    skills: "8+",
+    experience: "3+ yrs",
+  },
+  isActive: true,
+};
+
+// ─── Fallback values ─────────────────────────────────────────────────────────
 
 const defaultAbout: AboutData = {
   name: "Chaudhary Hassan Abbas",
@@ -112,6 +149,10 @@ const defaultAbout: AboutData = {
   shortBio: "Full Stack Engineer & AI Developer",
   longBio:
     "I am currently co-founder of CallHQ.ai, building real-time voice AI for businesses. I am a technologist at heart with strong business judgment—I enjoy going from product strategy to hands-on engineering.",
+  secondParagraph:
+    "I specialize in translating business goals into resilient product systems: responsive interfaces, API design, databases, integrations, and deployment workflows that are ready for real users.",
+  eyebrow: "About Me",
+  sectionTitle: "Building digital experiences that actually work.",
   heroStats: {
     projects: "4+",
     skills: "8+",
@@ -132,6 +173,7 @@ const defaultResume: ResumeData = {
 const defaultGithub: GithubSettingsData = {
   username: "chaklu",
   repoCount: 6,
+  selectedRepos: [],
   sectionTitle: "GitHub Activity",
   isActive: true,
 };
@@ -150,6 +192,7 @@ const defaultTechStack: TechStackData[] = [
 // ─── Context ───────────────────────────────────────────────────────────────────
 
 const PortfolioContext = createContext<PortfolioContextType>({
+  hero: defaultHero,
   about: defaultAbout,
   skills: [],
   projects: [],
@@ -165,6 +208,7 @@ const PortfolioContext = createContext<PortfolioContextType>({
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
+  const [hero, setHero] = useState<HeroData | null>(defaultHero);
   const [about, setAbout] = useState<AboutData | null>(defaultAbout);
   const [skills, setSkills] = useState<SkillData[]>([]);
   const [projects, setProjects] = useState<ProjectData[]>([]);
@@ -181,6 +225,21 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
       .then((data) => {
         if (!data) return; // API offline — keep fallback defaults
 
+        if (data.hero) {
+          setHero(data.hero);
+        } else {
+          // Derive hero from About if no dedicated hero row exists
+          setHero({
+            name: about?.name ?? defaultHero.name,
+            professionalTitle: about?.professionalTitle ?? defaultHero.professionalTitle,
+            description: about?.shortBio ?? defaultHero.description,
+            availability: about?.availability ?? defaultHero.availability,
+            location: about?.location ?? defaultHero.location,
+            profileImage: about?.profileImage ?? defaultHero.profileImage,
+            heroStats: about?.heroStats ?? defaultHero.heroStats,
+            isActive: true,
+          });
+        }
         if (data.about) {
           setAbout(data.about);
         }
@@ -219,7 +278,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <PortfolioContext.Provider
-      value={{ about, skills, projects, experience, services, socialLinks, resume, github, techStack, loading }}
+      value={{ hero, about, skills, projects, experience, services, socialLinks, resume, github, techStack, loading }}
     >
       {children}
     </PortfolioContext.Provider>

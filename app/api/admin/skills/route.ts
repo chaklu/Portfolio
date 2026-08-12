@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@lib/prisma";
 import { requireAdmin } from "@lib/auth";
+import { purgePortfolioCache } from "@lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,8 @@ export async function POST(req: NextRequest) {
         isActive: isActive ?? true,
       },
     });
+
+    purgePortfolioCache();
 
     return NextResponse.json(
       { message: "Skill added successfully", skill },

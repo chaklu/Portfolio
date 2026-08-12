@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@lib/prisma";
 import { requireAdmin } from "@lib/auth";
+import { purgePortfolioCache } from "@lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,8 @@ export async function PUT(
       where: { id },
       data: { isActive: true },
     });
+
+    purgePortfolioCache();
 
     return NextResponse.json({ message: "Active resume updated", resume: activeResume });
   } catch (err) {

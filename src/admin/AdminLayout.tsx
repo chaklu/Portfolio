@@ -20,11 +20,13 @@ import {
   MdLaunch,
   MdLayers,
   MdInsights,
+  MdStar,
 } from "react-icons/md";
 import { getTheme, setTheme } from "../utils/theme";
 
 const navItems = [
   { path: "/admin/dashboard", label: "Dashboard", icon: <MdDashboard /> },
+  { path: "/admin/hero", label: "Hero Section", icon: <MdStar /> },
   { path: "/admin/about", label: "About Me", icon: <MdPerson /> },
   { path: "/admin/projects", label: "Projects CMS", icon: <MdFolderSpecial /> },
   { path: "/admin/skills", label: "Skills CMS", icon: <MdPsychology /> },

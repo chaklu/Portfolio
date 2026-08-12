@@ -4,11 +4,25 @@ import { prisma } from "@lib/prisma";
 export const dynamic = "force-dynamic";
 
 const fallbackPortfolioData = {
+  hero: {
+    name: "Chaudhary Hassan Abbas",
+    professionalTitle: "Full Stack Engineer & AI Developer",
+    description:
+      "Full stack engineer and AI developer building production-ready web applications, voice AI platforms, and scalable systems.",
+    availability: "Available for AI & Full-Stack Projects",
+    location: "Pakistan",
+    profileImage: "/images/profile.png",
+    heroStats: { projects: "4+", skills: "8+", experience: "3+ yrs" },
+    isActive: true,
+  },
   about: {
     name: "Chaudhary Hassan Abbas",
     professionalTitle: "Full Stack Engineer & AI Developer",
     shortBio: "I co-founded CallHQ.ai, building real-time voice AI for businesses.",
     longBio: "I am currently co-founder of CallHQ.ai, building real-time voice AI for businesses. I am a technologist at heart with strong business judgmentâ€”I enjoy going from product strategy to hands-on engineering. My background spans leadership at Adobe, founding Broki and CallHQ, and shipping full-stack products end to end.",
+    secondParagraph: "I specialize in translating business goals into resilient product systems: responsive interfaces, API design, databases, integrations, and deployment workflows that are ready for real users.",
+    eyebrow: "About Me",
+    sectionTitle: "Building digital experiences that actually work.",
     heroStats: { projects: "4+", skills: "8+", experience: "3+ yrs" },
   },
   projects: [
@@ -86,7 +100,13 @@ const fallbackPortfolioData = {
     { platform: "LinkedIn", url: "https://www.linkedin.com/in/hassan01" },
   ],
   resume: { fileUrl: "/resume.pdf", title: "Resume" },
-  github: { username: "chaklu", repoCount: 6, sectionTitle: "GitHub Activity", isActive: true },
+  github: {
+    username: "chaklu",
+    repoCount: 6,
+    selectedRepos: ["Portfolio", "ai-saas", "gympro-fyp", "twitter", "ziel-global"],
+    sectionTitle: "GitHub Activity",
+    isActive: true,
+  },
   techStack: [
     { name: "React", imageUrl: "/images/react2.webp" },
     { name: "Next.js", imageUrl: "/images/next2.webp" },
@@ -102,9 +122,13 @@ const fallbackPortfolioData = {
 // GET /api/public/portfolio - Get complete portfolio payload in one fast call
 export async function GET() {
   try {
-    const [about, projects, skills, experience, services, socialLinks, resume, github, techStack] =
+    const [about, hero, projects, skills, experience, services, socialLinks, resume, github, techStack] =
       await Promise.all([
         prisma.about.findFirst(),
+        prisma.hero.findFirst({
+          where: { isActive: true },
+          orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
+        }),
         prisma.project.findMany({
           where: { status: "PUBLISHED" },
           orderBy: [{ displayOrder: "asc" }, { createdAt: "desc" }],
@@ -135,7 +159,8 @@ export async function GET() {
         }),
       ]);
 
-    return NextResponse.json({
+    const body = {
+      hero: hero || fallbackPortfolioData.hero,
       about: about || fallbackPortfolioData.about,
       projects: projects.length > 0 ? projects : fallbackPortfolioData.projects,
       skills: skills.length > 0 ? skills : fallbackPortfolioData.skills,
@@ -145,7 +170,9 @@ export async function GET() {
       resume: resume || fallbackPortfolioData.resume,
       github: github || fallbackPortfolioData.github,
       techStack: techStack.length > 0 ? techStack : fallbackPortfolioData.techStack,
-    });
+    };
+
+    return NextResponse.json(body);
   } catch (err) {
     console.warn("Database unreachable, serving default portfolio data fallback.");
     return NextResponse.json(fallbackPortfolioData);
